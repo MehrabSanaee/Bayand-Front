@@ -2,7 +2,7 @@
   <div class="card rounded position-relative">
     <div class="card-body p-0">
       <div :aria-controls="'loan-' + randId"
-           :class="[{'h-180-px': $windowSize?.widthCheck(['sm','md','lg','xl'])},{'h-60-px': $windowSize?.widthCheck(['xs'])}]"
+           :class="[{'h-180-px': $windowSize?.widthCheck(['sm','md','lg','xl'])}]"
            :data-bs-target="'#loan-' + randId" aria-expanded="false"
            class="loan-item d-flex align-items-center justify-content-center flex-column"
            data-bs-toggle="collapse" @click="toggleShow">
@@ -18,11 +18,11 @@
                      type="filled"/>
         </template>
         <template v-if="$windowSize?.widthCheck(['xs'])">
-          <font-icon v-if="!show" class="position-absolute text-center top-15-px" color="#837AD6"
-                     name="angle-down-circle" size="30" style="left: 20px;"
+          <font-icon v-if="!show" class="position-absolute text-center" color="#837AD6"
+                     name="angle-down-circle" size="30" style="top: 92%;left: 0;right: 0;margin: auto;"
                      type="regular"/>
-          <font-icon v-if="show" class="position-absolute text-center top-15-px" color="#3022BB"
-                     name="angle-up-circle" size="30" style="left: 20px;"
+          <font-icon v-if="show" class="position-absolute text-center" color="#3022BB"
+                     name="angle-up-circle" size="30" style="top: 97%;left: 0;right: 0;margin: auto;"
                      type="filled"/>
         </template>
       </div>

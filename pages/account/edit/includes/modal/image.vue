@@ -43,7 +43,7 @@
               <button class="btn btn-primary btn-lg d-block w-100 font-size-14">ارسال</button>
             </div>
             <div class="col-sm-12 my-2">
-              <div class="alert alert-warning border-0 shadow-sm d-flex align-items-start justify-content-center"
+              <div class="alert alert-warning border-0 d-flex align-items-start justify-content-center"
                    role="alert">
                 <font-icon color="#F57C00" class="mt-1" name="info-circle" size="25" type="regular"/>
                 <span class="px-3 font-size-14">تصاویر به صورت واضح و با کیفیت مطلوب ارسال شوند. حداکثر حجم عکس ها 5Mb باشد.</span>

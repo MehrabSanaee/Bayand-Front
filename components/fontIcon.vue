@@ -16,6 +16,10 @@ const props = defineProps({
     type: String,
     default: 'black'
   },
+  textColor: {
+    type: String,
+    default: 'black'
+  },
   type: {
     type: String,
     default: 'filled'

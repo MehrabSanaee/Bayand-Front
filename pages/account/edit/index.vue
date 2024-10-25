@@ -22,6 +22,10 @@ useHead({
   middleware: ['auth']
 })*/
 
+const layoutTitle = useState('layoutTitle');
+
+layoutTitle.value = 'احراز هویت';
+
 const { $windowSize } = useNuxtApp();
 
 const data = reactive({

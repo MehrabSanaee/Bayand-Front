@@ -12,7 +12,7 @@
               <div class="col-sm-6 my-2">
                 <label class="my-2 text-dark fw-bold" for="fname">نام</label>
                 <div :class="[{'border-success': data.form.fname !== '' && data.errorsVal.fname === ''},{'border-danger': data.form.fname !== '' && data.errorsVal.fname !== ''}]"
-                     class="input-group mb-3 border rounded border-2">
+                     class="input-group mb-3 border rounded border-1">
                     <span class="input-group-text rounded-right bg-transparent border-0">
                       <i v-if="data.form.fname !== ''" class="material-symbols-outlined text-secondary" :class="[{'text-success': data.form.fname !== '' && data.errorsVal.fname === ''},{'text-danger': data.form.fname !== '' && data.errorsVal.fname !== ''}]"
                          style="cursor: pointer;" @click="clearInput('fname')">cancel</i>
@@ -30,7 +30,7 @@
               </div>
               <div class="col-sm-6 my-2">
                 <label class="my-2 text-dark fw-bold" for="lname">نام خانوادگی</label>
-                <div class="input-group mb-3 border rounded border-2" :class="[{'border-success': data.form.lname !== '' && data.errorsVal.lname === ''},{'border-danger': data.form.lname !== '' && data.errorsVal.lname !== ''}]">
+                <div class="input-group mb-3 border rounded border-1" :class="[{'border-success': data.form.lname !== '' && data.errorsVal.lname === ''},{'border-danger': data.form.lname !== '' && data.errorsVal.lname !== ''}]">
                     <span class="input-group-text rounded-right bg-transparent border-0">
                       <i v-if="data.form.lname !== ''" class="material-symbols-outlined text-secondary" :class="[{'text-success': data.form.lname !== '' && data.errorsVal.lname === ''},{'text-danger': data.form.lname !== '' && data.errorsVal.lname !== ''}]"
                          style="cursor: pointer;" @click="clearInput('lname')">cancel</i>
@@ -49,7 +49,7 @@
 
               <div class="col-sm-12 my-2">
                 <label class="my-2 text-dark fw-bold" for="melicode">کدملی خود را وارد نمایید.</label>
-                <div class="input-group mb-3 border rounded border-2" :class="[{'border-success': data.form.melicode !== '' && data.errorsVal.melicode === ''},{'border-danger': data.form.melicode !== '' && data.errorsVal.melicode !== ''}]">
+                <div class="input-group mb-3 border rounded border-1" :class="[{'border-success': data.form.melicode !== '' && data.errorsVal.melicode === ''},{'border-danger': data.form.melicode !== '' && data.errorsVal.melicode !== ''}]">
                     <span class="input-group-text rounded-right bg-transparent border-0">
                       <i v-if="data.form.melicode !== ''" class="material-symbols-outlined text-secondary" :class="[{'text-success': data.form.melicode !== '' && data.errorsVal.melicode === ''},{'text-danger': data.form.melicode !== '' && data.errorsVal.melicode !== ''}]"
                          style="cursor: pointer;" @click="clearInput('melicode')">cancel</i>
@@ -70,21 +70,21 @@
                 <label class="my-2 text-dark fw-bold" for="year">تاریخ تولد</label>
                 <div class="row">
                   <div class="col">
-                    <select v-model="data.birth.day" class="form-select mb-3 py-3 border rounded border-2" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
+                    <select v-model="data.birth.day" class="form-select mb-3 py-3 border rounded border-1" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
                             @change="selectDate">
                       <option value="">روز</option>
                       <option v-for="i in 31" :value="i.toString().length === 1 ? '0' + i : i">{{ i.toString().length === 1 ? '0' + i : i }}</option>
                     </select>
                   </div>
                   <div class="col">
-                    <select v-model="data.birth.month" class="form-select mb-3 py-3 border rounded border-2" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
+                    <select v-model="data.birth.month" class="form-select mb-3 py-3 border rounded border-1" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
                             @change="selectDate">
                       <option value="">ماه</option>
                       <option v-for="(month) in data.months" :value="month.value">{{ month.title }}</option>
                     </select>
                   </div>
                   <div class="col">
-                    <select v-model="data.birth.year" class="form-select mb-3 py-3 border rounded border-2" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
+                    <select v-model="data.birth.year" class="form-select mb-3 py-3 border rounded border-1" :class="[{'border-success': data.form.birth !== '' && data.errorsVal.birth === ''},{'border-danger': data.form.birth !== '' && data.errorsVal.birth !== ''}]"
                             @change="selectDate">
                       <option value="">سال</option>
                       <option v-for="i in 101" :value="1300 + (i - 1)">{{ 1300 + (i - 1) }}</option>

@@ -13,7 +13,7 @@
     <div class="col-sm-12 my-2" v-if="data.items.length > 0">
       <div class="row">
         <div v-for="(item,index) in data.items" :key="index" class="col-12 my-2">
-          <div class="card border border-light border-dashed border-2">
+          <div class="card border border-light border-dashed border-1">
             <div class="card-body">
               <div class="row">
                 <div class="col-12 my-2 d-flex align-items-center justify-content-between">

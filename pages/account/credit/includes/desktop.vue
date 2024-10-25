@@ -12,7 +12,7 @@
               <label for="orgName" class="form-label">نام سازمان*</label>
               <input
                   type="text"
-                  class="form-control py-3 border border-2"
+                  class="form-control py-3 border border-1"
                   id="orgName"
               />
             </div>
@@ -20,7 +20,7 @@
               <label for="agentName" class="form-label">نام نماینده سازمان*</label>
               <input
                   type="text"
-                  class="form-control py-3 border border-2"
+                  class="form-control py-3 border border-1"
                   id="agentName"
               />
             </div>
@@ -33,7 +33,7 @@
               >
               <input
                   type="text"
-                  class="form-control py-3 border border-2"
+                  class="form-control py-3 border border-1"
                   id="agentPosition"
               />
             </div>
@@ -43,7 +43,7 @@
               >
               <input
                   type="text"
-                  class="form-control py-3 border border-2"
+                  class="form-control py-3 border border-1"
                   id="agentContact"
               />
             </div>
@@ -54,7 +54,7 @@
               <label for="email" class="form-label">ایمیل</label>
               <input
                   type="email"
-                  class="form-control py-3 border border-2 text-center"
+                  class="form-control py-3 border border-1 text-center"
                   id="email"
                   placeholder="LandTech@example.com"
               />
@@ -63,7 +63,7 @@
               <label for="orgContact" class="form-label">شماره تماس سازمان</label>
               <input
                   type="text"
-                  class="form-control py-3 border border-2"
+                  class="form-control py-3 border border-1"
               />
             </div>
           </div>
@@ -71,7 +71,7 @@
           <div class="row g-3 mt-2 px-4">
             <div class="col-12">
               <label for="description" class="form-label">توضیحات*</label>
-              <textarea class="form-control py-3 border border-2" id="description" rows="3"></textarea>
+              <textarea class="form-control py-3 border border-1" id="description" rows="3"></textarea>
             </div>
           </div>
 

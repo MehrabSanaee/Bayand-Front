@@ -39,7 +39,7 @@
           <div class="row d-flex align-items-center justify-content-between">
             <div class="col-sm-4">
               <nuxt-link to="/" class="mb-3 d-block">
-                <img alt="" src="/images/logo-dark.png" style="height: 90px;">
+                <img alt="" src="/images/logo-dark.png" style="height: 40px;">
               </nuxt-link>
               <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز،</p>
             </div>
@@ -69,15 +69,15 @@
             </div>
             <div class="col-sm-2 d-flex align-items-end justify-content-around">
               <!--            <div-->
-              <!--              class="border border-2 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">-->
+              <!--              class="border border-1 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">-->
               <!--              <img alt="" class="img-fluid" src="/images/kasbokar.png">-->
               <!--            </div>-->
               <!--            <div-->
-              <!--              class="border border-2 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">-->
+              <!--              class="border border-1 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">-->
               <!--              <img alt="" class="img-fluid" src="/images/samandehi.png">-->
               <!--            </div>-->
               <!--            <div
-                              class="border border-2 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">
+                              class="border border-1 rounded p-2 w-100 h-110-px d-flex align-items-center justify-content-center mx-2">
                             <a href="https://trustseal.enamad.ir/?id=439969&Code=SMjidUB2AYwzO01GgiNnXnRzBbrbpgle">
                               <img alt="" class="img-fluid" src="/images/enemad.png" style="height: 90px;">
                             </a>

@@ -1,5 +1,5 @@
-
 export default defineNuxtPlugin(() => {
+
     const numberToWords = (input: number) => {
         const ones = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده",
             "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده",
@@ -101,8 +101,6 @@ export default defineNuxtPlugin(() => {
             return index === -1 ? char : persianDigits[index];
         }).join('');
     }
-
-
 
     return {
         provide: {

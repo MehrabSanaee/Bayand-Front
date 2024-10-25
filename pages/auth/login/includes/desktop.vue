@@ -11,7 +11,7 @@
               <template v-if="data.step === 1">
                 <div class="col-sm-12 my-2">
                   <label class="my-2 text-dark fw-bold" for="phone">شماره تماس خود را وارد کنید.</label>
-                  <div class="input-group mb-3 border rounded border-2" :class="[{'border-success': data.phoneCheck === true},{'border-danger': data.phoneCheck === false}]">
+                  <div class="input-group mb-3 border rounded border-1" :class="[{'border-success': data.phoneCheck === true},{'border-danger': data.phoneCheck === false}]">
                     <span class="input-group-text rounded-right bg-transparent border-0" >
                       <i class="material-symbols-outlined text-secondary" v-if="data.phone !== ''" style="cursor: pointer;" @click="clearPhone">cancel</i>
                     </span>

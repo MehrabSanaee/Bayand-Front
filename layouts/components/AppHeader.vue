@@ -1,7 +1,7 @@
 <template>
   <template v-if="$windowSize?.widthCheck(['sm','md','lg','xl'])">
     <div>
-      <header class="main">
+      <header class="account">
         <div class="container">
           <div class="row d-flex align-items-center justify-content-between">
             <!-- Left side: Logo and Menu -->
@@ -9,7 +9,7 @@
               <nav class="navbar">
                 <div class="navbar-brand ms-5">
                   <nuxt-link to="/">
-                    <img alt="Logo" src="/images/logo-dark.png" style="height: 70px;">
+                    <img alt="Logo" src="/images/logo-dark.png" style="height: 40px;">
                   </nuxt-link>
                 </div>
               </nav>
@@ -30,7 +30,7 @@
                                                   امید عزیز خوش آمدی.
                         </span>
 
-                        <font-icon class="mx-3" name="angle-down" size="20" type="filled"/>
+                        <font-icon class="mx-1" name="angle-down" size="20" type="filled"/>
                       </p>
                       <p class="m-0 number-format">09121234567</p>
                     </div>
@@ -42,7 +42,7 @@
                         حساب کاربری
                       </nuxt-link>
                     </li>
-                    <li class="my-2">
+                    <li class="my-4">
                       <button class="btn btn-outline-danger d-block w-100" @click="logoutAccount">
                         <font-icon color="#D32F2F" name="door-closed" size="25" type="regular"></font-icon>
                         خروج از حساب
@@ -98,7 +98,7 @@
           </div>
           <div class="col-12 px-2 my-2">
             <div
-                class="alert alert-info border border-2 border-info border-dashed bg-info-subtle shadow-sm d-flex align-items-start justify-content-center"
+                class="alert alert-info border border-1 border-info border-dashed bg-info-subtle d-flex align-items-start justify-content-center"
                 role="alert">
               <div class="row">
                 <div class="col-12 mb-2 d-flex align-items-center justify-content-between">
@@ -119,7 +119,7 @@
           </div>
           <div class="col-12 px-2 my-2">
             <div
-                class="alert alert-success border border-2 border-success border-dashed bg-success-subtle shadow-sm d-flex align-items-start justify-content-center"
+                class="alert alert-success border border-1 border-success border-dashed bg-success-subtle d-flex align-items-start justify-content-center"
                 role="alert">
               <div class="row">
                 <div class="col-12 mb-2 d-flex align-items-center justify-content-between">

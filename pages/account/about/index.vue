@@ -18,6 +18,10 @@ useHead({
   title: 'لند تک'
 });
 
+const layoutTitle = useState('layoutTitle');
+
+layoutTitle.value = 'درباره ما';
+
 const { $windowSize } = useNuxtApp();
 
 const data = reactive({

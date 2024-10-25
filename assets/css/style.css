@@ -115,6 +115,20 @@ a {
   background: #555;
 }
 
+.form-control::placeholder {
+  color: #AAA; /* رنگ دلخواه شما */
+  opacity: 1; /* شفافیت متن placeholder */
+}
+
+/* پشتیبانی برای مرورگرهای قدیمی‌تر */
+.form-control::-webkit-input-placeholder {
+  color: #AAA; /* برای مرورگرهای وب‌کیت (کروم، سافاری) */
+}
+
+.form-control:-ms-input-placeholder {
+  color: #AAA; /* برای اینترنت اکسپلورر 10+ */
+}
+
 @media (min-width: 576px) {
   .container {
     max-width: 100%
@@ -135,7 +149,7 @@ a {
 
 @media (min-width: 1200px) {
   .container {
-    max-width: 1400px
+    max-width: 1600px
   }
 }
 
@@ -148,6 +162,12 @@ header.app {
 header.main {
   height: auto;
   padding: 20px 0;
+}
+
+header.account {
+  height: auto;
+  padding: 20px 0;
+  border: 1px solid #DDD;
 }
 
 header.app .header-nav-item .nav-link {
@@ -687,4 +707,9 @@ section.service-section {
   flex: 1;
   border-bottom: 1px solid #333;
   margin: 0 10px;
+}
+
+.offcanvas-item {
+  height: auto !important;
+  border-radius: 2rem 2rem 0 0  !important;
 }

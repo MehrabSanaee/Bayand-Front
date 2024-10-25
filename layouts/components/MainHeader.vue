@@ -90,7 +90,7 @@
           </div>
           <div class="col-12 px-2 my-2">
             <div
-                class="alert alert-info border border-2 border-info border-dashed bg-info-subtle shadow-sm d-flex align-items-start justify-content-center"
+                class="alert alert-info border border-1 border-info border-dashed bg-info-subtle d-flex align-items-start justify-content-center"
                 role="alert">
               <div class="row">
                 <div class="col-12 mb-2 d-flex align-items-center justify-content-between">
@@ -111,7 +111,7 @@
           </div>
           <div class="col-12 px-2 my-2">
             <div
-                class="alert alert-success border border-2 border-success border-dashed bg-success-subtle shadow-sm d-flex align-items-start justify-content-center"
+                class="alert alert-success border border-1 border-success border-dashed bg-success-subtle d-flex align-items-start justify-content-center"
                 role="alert">
               <div class="row">
                 <div class="col-12 mb-2 d-flex align-items-center justify-content-between">
