@@ -22,44 +22,44 @@
             <div class="row g-3 mt-1 px-4">
                 <div class="col-md-3">
                     <label for="storeName" class="form-label">نام فروشگاه *</label>
-                    <input type="text" class="form-control py-3 border border-2" id="storeName">
+                    <input type="text" class="form-control py-3 border border-1" id="storeName">
                 </div>
                 <div class="col-md-3">
                     <label for="agentName" class="form-label">نام نماینده فروشگاه *</label>
-                    <input type="text" class="form-control py-3 border border-2" id="agentName">
+                    <input type="text" class="form-control py-3 border border-1" id="agentName">
                 </div>
                 <div class="col-md-3">
                     <label for="agentPosition" class="form-label">سمت نماینده فروشگاه *</label>
-                    <input type="text" class="form-control py-3 border border-2" id="agentPosition">
+                    <input type="text" class="form-control py-3 border border-1" id="agentPosition">
                 </div>
                 <div class="col-md-3">
                     <label for="contactNumber" class="form-label">شماره تماس نماینده فروشگاه *</label>
-                    <input type="text" class="form-control py-3 border border-2" id="contactNumber">
+                    <input type="text" class="form-control py-3 border border-1" id="contactNumber">
                 </div>
             </div>
 
             <div class="row g-3 mt-1 px-4">
                 <div class="col-md-6">
                     <label for="email" class="form-label">ایمیل</label>
-                    <input type="email" class="form-control py-3 border border-2 text-center" id="email" placeholder="LandTech@example.com">
+                    <input type="email" class="form-control py-3 border border-1 text-center" id="email" placeholder="LandTech@example.com">
                 </div>
                 <div class="col-md-6">
                     <label for="storeField" class="form-label">حوزه فعالیت فروشگاه *</label>
-                    <input type="text" class="form-control py-3 border border-2" id="storeField">
+                    <input type="text" class="form-control py-3 border border-1" id="storeField">
                 </div>
             </div>
 
             <div class="row g-3 mt-1 px-4">
                 <div class="col-12">
                     <label for="storeAddress" class="form-label">آدرس فروشگاه</label>
-                    <input type="text" class="form-control py-3 border border-2" id="storeAddress" placeholder="آدرس">
+                    <input type="text" class="form-control py-3 border border-1" id="storeAddress" placeholder="آدرس">
                 </div>
             </div>
 
             <div class="row g-3 mt-3 px-4">
                 <div class="col-12">
                     <label for="description" class="form-label">توضیحات *</label>
-                    <textarea class="form-control border border-2" id="description" rows="3"></textarea>
+                    <textarea class="form-control border border-1" id="description" rows="3"></textarea>
                 </div>
             </div>
 

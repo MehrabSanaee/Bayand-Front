@@ -67,7 +67,7 @@
                 <i></i>
                 <span class="small">ارسال فایل‌های ضمیمه</span>
               </button>
-              <div class="alert alert-info border-0 shadow-sm  d-flex align-items-center p-1"
+              <div class="alert alert-info border-0  d-flex align-items-center p-1"
                      role="alert">
                   <font-icon color="#03A9F4" class="" name="info-circle" size="20" type="regular"/>
                   <span class="px-2 font-size-14">محدودیت حجم ارسال : 5 مگابایت</span>

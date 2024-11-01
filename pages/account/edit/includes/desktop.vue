@@ -20,7 +20,7 @@
                           <img alt="" src="/images/user.svg">
                         </div>
                         <div class="col-sm-10 d-flex align-items-start justify-content-between">
-                          <div class="alert alert-info border-0 shadow-sm"
+                          <div class="alert alert-info border-0"
                                role="alert">
                             <p>
                               <font-icon class="mt-1" color="#03A9F4" name="info-circle" size="25" type="regular"/>

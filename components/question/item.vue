@@ -1,5 +1,5 @@
 <template>
-  <div class="accordion-item border border-2 border-light rounded-4 my-2">
+  <div class="accordion-item border border-1 border-light rounded-4 my-2">
     <h2 :id="'accordion-item-heading-'+randomText" class="accordion-header">
       <button
           :aria-controls="'#accordion-item-'+randomText"
@@ -16,7 +16,7 @@
     <div :id="'accordion-item-'+randomText" :aria-labelledby="'accordion-item-heading-'+randomText"
          :class="{'show': show}" :data-bs-parent="'#' + accordion"
          class="accordion-collapse px-3 py-3 collapse">
-      <div class="accordion-body border-end border-2 py-1 border-primary">
+      <div class="accordion-body border-end border-1 py-1 border-primary">
         <slot/>
       </div>
     </div>

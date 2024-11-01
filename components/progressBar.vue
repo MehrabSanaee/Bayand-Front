@@ -20,6 +20,8 @@
           :stroke-dasharray="`${100 - (parseFloat(progress))}, 100`"
           :stroke-dashoffset="progress"
       />
+
+      <text x="18" y="20.35" class="percentage">{{ progress }}%</text>
     </svg>
   </div>
 </template>

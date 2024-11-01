@@ -11,7 +11,7 @@
     <div class="col-sm-12">
       <!-- Header -->
       <div
-          class="alert alert-info border-0 shadow-sm d-flex align-items-start justify-content-center p-4"
+          class="alert alert-info border-0 d-flex align-items-start justify-content-center p-4"
           role="alert"
       >
         <font-icon color="#03A9F4" name="info-circle" size="25" type="regular" />
@@ -54,7 +54,7 @@
           >انتخاب دپارتمان</label
           >
           <select
-              class="form-select py-2 border border-2"
+              class="form-select py-2 border border-1"
               id="department"
               required
           >
@@ -74,7 +74,7 @@
             <label for="subject" class="form-label fw-bold">موضوع پیام</label>
             <input
                 type="text"
-                class="form-control py-2 border border-2"
+                class="form-control py-2 border border-1"
                 id="subject"
                 placeholder="موضوع خود را بنویسید."
                 required
@@ -85,7 +85,7 @@
             >درجه اهمیت</label
             >
             <select
-                class="form-select py-2 border border-2"
+                class="form-select py-2 border border-1"
                 id="priority"
                 required
             >
@@ -100,7 +100,7 @@
         <div class="mb-3">
           <label for="description" class="form-label fw-bold">توضیحات</label>
           <textarea
-              class="form-control py-2 border border-2"
+              class="form-control py-2 border border-1"
               id="description"
               rows="4"
               placeholder="متن پیام خود را بنویسید."
@@ -119,7 +119,7 @@
               class="form-control-file d-none"
           />
           <div
-              class="alert alert-info border-0 shadow-sm d-flex align-items-center p-1"
+              class="alert alert-info border-0 d-flex align-items-center p-1"
               role="alert"
           >
             <font-icon
@@ -144,13 +144,13 @@
 
     <!-- FAQ Section -->
     <div class="col-md-7">
-      <div class="card border border-2 border-primary">
+      <div class="card border border-1 border-primary">
         <div
             class="card-header py-3 d-flex align-items-center justify-content-between"
         >
           <h4 class="fw-bold">پرسش های متداول</h4>
           <div class="w-50">
-            <div class="input-group border border-2 border-light rounded mb-3">
+            <div class="input-group border border-1 border-light rounded mb-3">
               <input
                   type="search"
                   class="form-control bg-white border-0 py-3"

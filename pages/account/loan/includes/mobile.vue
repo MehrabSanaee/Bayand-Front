@@ -11,14 +11,39 @@
                     <div class="col-sm-12">
                       <div class="row">
                         <div class="col-sm-12 my-2">
-                          <span>نام وام:</span>
-                          <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                            <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                            وام مهربانی ملت
-                          </button>
-                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                            وام مهربانی ملت
-                          </button>
+                          <span class="mb-2 d-block ">نام وام:</span>
+                          <swiper
+                              slides-per-view="4"
+                              scrollbar
+                              space-between="10"
+                          >
+                            <swiper-slide>
+                              <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                                <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                          </swiper>
                         </div>
                         <div class="col-sm-12 my-2">
                           <div>
@@ -59,7 +84,7 @@
                           <span class="fw-bold mx-2 font-size-13">560.000.000 ريال</span>
                         </div>
                         <div class="col-sm-12 my-2">
-                          <div class="alert alert-info border-0 shadow-sm m-0"
+                          <div class="alert alert-info border-0 m-0"
                                role="alert">
                             <font-icon class="mt-1" color="#03A9F4" name="info-circle" size="25" type="regular"/>
                             <span class="px-3 font-size-13">در صورت تسویه یکجا جایزه تعلق گرفته از مبلغ باقیمانده وام کسر می‌شود.</span>
@@ -70,7 +95,7 @@
                           <span class="fw-bold mx-2 font-size-13">480.000.000 ريال</span>
                         </div>
                         <div class="col-sm-12 my-2">
-                          <div class="alert alert-success border-0 shadow-sm m-0"
+                          <div class="alert alert-success border-0 m-0"
                                role="alert">
                             <font-icon class="mt-1" color="#00C853" name="info-circle" size="25" type="regular"/>
                             <span class="px-3 font-size-13">در انتظار پرداخت قسط 17 ام و دریافت جایزه خوش حسابی</span>
@@ -88,14 +113,39 @@
                 <dash-box :show="false" image="/images/shapes/money-fly.svg" text="وام های تسویه شده">
                   <div class="row text-muted">
                     <div class="col-sm-12 my-2">
-                      <span>نام وام:</span>
-                      <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                        <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                        وام مهربانی ملت
-                      </button>
-                      <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                        وام مهربانی ملت
-                      </button>
+                      <span class="mb-2 d-block ">نام وام:</span>
+                      <swiper
+                          slides-per-view="4"
+                          scrollbar
+                          space-between="10"
+                      >
+                        <swiper-slide>
+                          <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                            <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                      </swiper>
                     </div>
                     <div class="col-sm-12 my-2">
                       <span class="font-size-13">تاریخ اعطای اعتبار:</span>
@@ -129,14 +179,39 @@
                     <div class="col-sm-12">
                       <div class="row">
                         <div class="col-sm-12 my-2">
-                          <span>نام وام:</span>
-                          <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                            <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                            وام مهربانی ملت
-                          </button>
-                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                            وام مهربانی ملت
-                          </button>
+                          <span class="mb-2 d-block ">نام وام:</span>
+                          <swiper
+                              slides-per-view="4"
+                              scrollbar
+                              space-between="10"
+                          >
+                            <swiper-slide>
+                              <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                                <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                            <swiper-slide>
+                              <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                                وام مهربانی ملت
+                              </button>
+                            </swiper-slide>
+                          </swiper>
                         </div>
                         <div class="col-sm-12 my-2">
                           <span class="font-size-13">تاریخ اعطای اعتبار:</span>
@@ -220,6 +295,7 @@
 <script setup>
 
 import ProgressBar from "~/components/progressBar.vue";
+import {Swiper, SwiperSlide} from "swiper/vue";
 
 defineProps({
   data: Object,

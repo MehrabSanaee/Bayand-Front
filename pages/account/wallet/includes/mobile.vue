@@ -3,20 +3,45 @@
     <accordion-item :visible="true" accordion="accordion" title="اعتبار دریافت شده">
       <div class="row">
         <div class="col-sm-6">
-          <div class="card border border-dashed border-2 rounded border-light">
+          <div class="card border border-dashed border-1 rounded border-light">
             <div class="card-body">
               <div class="row">
                 <div class="col-12 my-2">
                   <div class="row h-100 align-items-start">
                     <div class="col-sm-12">
-                      <span>نام وام:</span>
-                      <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                        <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                        وام مهربانی ملت
-                      </button>
-                      <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                        وام مهربانی ملت
-                      </button>
+                      <span class="mb-2 d-block ">نام وام:</span>
+                      <swiper
+                          slides-per-view="4"
+                          scrollbar
+                          space-between="10"
+                      >
+                        <swiper-slide>
+                          <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                            <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                      </swiper>
                     </div>
                     <div class="col-sm-12 mt-auto">
                       <p class="fw-bold font-size-14 number-format">تاریخ تخصیص اعتبار: 1403/01/01</p>
@@ -67,7 +92,7 @@
         <div class="col-sm-12">
           <div class="row">
             <div v-for="(item,index) in data.items" :key="index" class="col-12 my-2">
-              <div class="card border border-light border-dashed border-2">
+              <div class="card border border-light border-dashed border-1">
                 <div class="card-body">
                   <div class="row">
                     <div class="col-12 my-2 d-flex align-items-center justify-content-between">
@@ -100,6 +125,8 @@
 </template>
 
 <script setup>
+
+import {Swiper, SwiperSlide} from "swiper/vue";
 
 defineProps({
   data: Object,

@@ -6,7 +6,7 @@
           <dash-box :show="false" image="/images/shapes/money-bag.svg" text="درخواست وام جدید">
             <div class="row">
               <div class="col-sm-12">
-                <div class="alert alert-info border-0 shadow-sm  d-flex align-items-start justify-content-between"
+                <div class="alert alert-info border-0 d-flex align-items-start justify-content-between"
                      role="alert">
                   <font-icon color="#03A9F4" class="mt-1" name="info-circle" size="25" type="regular"/>
                   <span class="px-3 font-size-14">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز</span>
@@ -27,14 +27,39 @@
               <div class="col-12">
                 <div class="row h-100 align-items-start">
                   <div class="col-sm-12">
-                    <span>نام وام:</span>
-                    <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                      <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                      وام مهربانی ملت
-                    </button>
-                    <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                      وام مهربانی ملت
-                    </button>
+                    <span class="mb-2 d-block ">نام وام:</span>
+                    <swiper
+                        slides-per-view="4"
+                        scrollbar
+                        space-between="10"
+                    >
+                      <swiper-slide>
+                        <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                          <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                    </swiper>
                   </div>
                   <div class="col-sm-12 my-2">
                     <p class="fw-bold font-size-14">اعتبار تخصیص داده شده: 1.000.000.000 ريال</p>
@@ -89,14 +114,39 @@
               <div class="col-sm-8">
                 <div class="row">
                   <div class="col-sm-12 my-2">
-                    <span>نام وام:</span>
-                    <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                      <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                      وام مهربانی ملت
-                    </button>
-                    <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                      وام مهربانی ملت
-                    </button>
+                    <span class="mb-2 d-block ">نام وام:</span>
+                    <swiper
+                        slides-per-view="4"
+                        scrollbar
+                        space-between="10"
+                    >
+                      <swiper-slide>
+                        <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                          <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                      <swiper-slide>
+                        <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                          وام مهربانی ملت
+                        </button>
+                      </swiper-slide>
+                    </swiper>
                   </div>
                   <div class="col-sm-12 my-2">
                     <span class="font-size-14">تاریخ اعطای اعتبار:</span>
@@ -188,6 +238,7 @@
 <script setup>
 
 import ProgressBar from "~/components/progressBar.vue";
+import {Swiper, SwiperSlide} from "swiper/vue";
 
 defineProps({
   data: Object,

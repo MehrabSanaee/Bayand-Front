@@ -25,7 +25,6 @@ import MainHeader from '~/layouts/components/MainHeader.vue'
 import Sidebar from '~/layouts/components/Sidebar'
 import MainFooter from '~/layouts/components/MainFooter.vue'
 
-
 const layoutTitle = useState('layoutTitle');
 
 const { $windowSize } = useNuxtApp();

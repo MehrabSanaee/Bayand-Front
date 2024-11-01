@@ -22,11 +22,105 @@ useHead({
   middleware: ['auth']
 })*/
 
+const layoutTitle = useState('layoutTitle');
+
+layoutTitle.value = 'تراکنش های من';
+
 const { $windowSize } = useNuxtApp();
 
 const data = reactive({
   loaded: false,
   items: [
+    {
+      code: 'X123',
+      name: 'مهربانی بانک ملت',
+      price: 10000000,
+      date: '1403/02/02',
+      ref: '123456789123456',
+      description: 'هزینه اعتبارسنجی',
+      type: {
+        id: 1,
+        title: 'واریز',
+        slug: 'send'
+      },
+      status: {
+        id: 1,
+        title: 'موفق',
+        slug: 'success'
+      },
+    },
+    {
+      code: 'X123',
+      name: 'مهربانی بانک ملت',
+      price: 10000000,
+      date: '1403/02/02',
+      ref: '123456789123456',
+      description: 'هزینه اعتبارسنجی',
+      type: {
+        id: 1,
+        title: 'واریز',
+        slug: 'send'
+      },
+      status: {
+        id: 1,
+        title: 'موفق',
+        slug: 'success'
+      },
+    },
+    {
+      code: 'X123',
+      name: 'مهربانی بانک ملت',
+      price: 10000000,
+      date: '1403/02/02',
+      ref: '123456789123456',
+      description: 'هزینه اعتبارسنجی',
+      type: {
+        id: 1,
+        title: 'واریز',
+        slug: 'send'
+      },
+      status: {
+        id: 1,
+        title: 'موفق',
+        slug: 'success'
+      },
+    },
+    {
+      code: 'X123',
+      name: 'مهربانی بانک ملت',
+      price: 10000000,
+      date: '1403/02/02',
+      ref: '123456789123456',
+      description: 'هزینه اعتبارسنجی',
+      type: {
+        id: 1,
+        title: 'واریز',
+        slug: 'send'
+      },
+      status: {
+        id: 1,
+        title: 'موفق',
+        slug: 'success'
+      },
+    },
+    {
+      code: 'X123',
+      name: 'مهربانی بانک ملت',
+      price: 10000000,
+      date: '1403/02/02',
+      ref: '123456789123456',
+      description: 'هزینه اعتبارسنجی',
+      type: {
+        id: 1,
+        title: 'واریز',
+        slug: 'send'
+      },
+      status: {
+        id: 1,
+        title: 'موفق',
+        slug: 'success'
+      },
+    },
     {
       code: 'X123',
       name: 'مهربانی بانک ملت',

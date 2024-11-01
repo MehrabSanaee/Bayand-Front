@@ -3,20 +3,45 @@
     <accordion-item accordion="accordion" title="اعتبار دریافت شده" :visible="true">
       <div class="row">
         <div class="col-sm-6">
-          <div class="card border border-dashed border-2 rounded border-light">
+          <div class="card border border-dashed border-1 rounded border-light">
             <div class="card-body">
               <div class="row">
                 <div class="col-sm-8">
                   <div class="row h-100 align-items-start">
-                    <div class="col-sm-12">
-                      <span>نام وام:</span>
-                      <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2">
-                        <font-icon color="#3022BB" name="check-circle" size="20"></font-icon>
-                        وام مهربانی ملت
-                      </button>
-                      <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2">
-                        وام مهربانی ملت
-                      </button>
+                    <div class="col-sm-12 mb-3">
+                      <span class="mb-2 d-block ">نام وام:</span>
+                      <swiper
+                          slides-per-view="3"
+                          scrollbar
+                          space-between="10"
+                      >
+                        <swiper-slide>
+                          <button class="btn btn-outline-primary btn-sm bg-primary-subtle py-2 text-black mx-2 d-block w-100 font-size-10">
+                            <font-icon color="#3022BB" name="check-circle" size="15"></font-icon>
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                        <swiper-slide>
+                          <button class="btn btn-outline-light disabled btn-sm text-black py-2 mx-2 d-block w-100 font-size-10">
+                            وام مهربانی ملت
+                          </button>
+                        </swiper-slide>
+                      </swiper>
                     </div>
                     <div class="col-sm-12 mt-auto">
                       <p class="fw-bold font-size-14 number-format">تاریخ تخصیص اعتبار: 1403/01/01</p>
@@ -26,7 +51,7 @@
                 </div>
                 <div class="col-sm-4">
                   <div class="mb-2">
-                    <progress-bar value="40"/>
+                    <progress-bar value="40" style="width: 120px;height: 120px;"/>
                   </div>
                   <div class="d-flex align-items-center justify-content-between">
                   <span class="font-size-10 d-flex align-items-center">
@@ -38,6 +63,11 @@
                     اعتبار خرج شده
                   </span>
                   </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <button class="btn btn-warning text-dark d-block w-100 font-size-14">
+                    فروشگاه های پذیرنده
+                  </button>
                 </div>
                 <div class="col-sm-12 my-2">
                   <div class="row">
@@ -62,14 +92,10 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-12">
-                  <button class="btn btn-warning text-dark d-block w-100 font-size-14">
-                    فروشگاه های پذیرنده
-                  </button>
-                </div>
-                <div class="col-sm-12 my-2">
-                  <button class="btn btn-primary btn-lg d-block w-100 font-size-14">درخواست وام جدید</button>
-                </div>
+
+<!--                <div class="col-sm-12 my-2">-->
+<!--                  <button class="btn btn-primary btn-lg d-block w-100 font-size-14">درخواست وام جدید</button>-->
+<!--                </div>-->
               </div>
             </div>
           </div>
@@ -82,7 +108,7 @@
           <div class="row">
             <div class="col-sm-2 offset-1 d-flex align-items-center justify-content-end">
               <label for="number" class="font-size-14 fw-bold w-100-px">فیلتر وام:</label>
-              <select class="form-select" id="number">
+              <select class="form-select px-2" id="number">
                 <option value="all">همه</option>
                 <option value="">اعتبار ها</option>
                 <option value="">مهربانی ملت 2</option>
@@ -91,17 +117,34 @@
             </div>
             <div class="col-sm-4 d-flex align-items-center justify-content-start">
               <label for="number" class="font-size-14 fw-bold w-100-px">نوع تراکنش:</label>
-              <div class="badge mx-2 bg-light border border-2 text-dark rounded-pill fw-bold border-primary-subtle d-flex align-items-center justify-content-between">
+              <div class="badge mx-2 bg-light border border-1 text-dark rounded-pill fw-bold border-primary-subtle d-flex align-items-center justify-content-between">
                 <font-icon class="mx-1" name="check-circle" type="filled" size="25" color="#3022BB"/>
                 <span class="mx-1">واریز</span>
                 <font-icon class="mx-1" name="times-circle" type="regular" size="25" color="#837AD6"/>
               </div>
-              <div class="badge mx-2 bg-light border border-2 text-dark rounded-pill fw-bold border-primary-subtle d-flex align-items-center justify-content-between">
+              <div class="badge mx-2 bg-light border border-1 text-dark rounded-pill fw-bold border-primary-subtle d-flex align-items-center justify-content-between">
                 <font-icon class="mx-1" name="check-circle" type="filled" size="25" color="#3022BB"/>
                 <span class="mx-1">واریز</span>
                 <font-icon class="mx-1" name="times-circle" type="regular" size="25" color="#837AD6"/>
               </div>
             </div>
+            <div class="col-sm-5 d-flex align-items-center justify-content-end">
+              <span class="font-size-14">انتخاب تاریخ از:</span>
+              <div class="input-group border border-1 rounded mx-2 w-150-px">
+                      <span class="input-group-text rounded-0 rounded-end border-0 bg-transparent" id="basic-addon1">
+                        <font-icon name="calendar" size="25" type="regular" color="#DDD"></font-icon>
+                      </span>
+                <input type="text" class="form-control form-control-lg font-size-14 rounded-0 rounded-start border-0" id="check-number" aria-label="Username" aria-describedby="basic-addon1">
+              </div>
+              <span>تا</span>
+              <div class="input-group border border-1 rounded mx-2 w-150-px">
+                      <span class="input-group-text rounded-0 rounded-end border-0 bg-transparent" id="basic-addon1">
+                        <font-icon name="calendar" size="25" type="regular" color="#DDD"></font-icon>
+                      </span>
+                <input type="text" class="form-control form-control-lg font-size-14 rounded-0 rounded-start border-0" id="check-number" aria-label="Username" aria-describedby="basic-addon1">
+              </div>
+            </div>
+
           </div>
         </div>
         <div class="col-sm-12">
@@ -166,6 +209,7 @@
 <script setup>
 
 import ProgressBar from "~/components/progressBar.vue";
+import {Swiper, SwiperSlide} from "swiper/vue";
 
 defineProps({
   data: Object,

@@ -45,7 +45,7 @@ const updateValue = (value) => {
 // Computed property to dynamically update the background of the slider
 const sliderBackground = computed(() => {
   return {
-    background: `linear-gradient(to left, #3b2ddb ${props.min}%, #e9ecef ${props.modelValue / props.max * 100}%)`,
+    background: `linear-gradient(to left, #3b2ddb ${props.modelValue / props.max * 100}%, #e9ecef ${props.modelValue / props.max * 100}%)`,
   };
 });
 
@@ -61,6 +61,7 @@ const sliderBackground = computed(() => {
   outline: none;
   opacity: 1;
   transition: opacity 0.15s ease-in-out;
+  border-radius: 20px;
 }
 
 .slider:hover {

@@ -1,5 +1,5 @@
 <template>
-  <div class="accordion-item border-2 border-dashed border-light rounded my-2">
+  <div class="accordion-item border-1 border-dashed border-light rounded my-2">
     <h2 :id="'accordion-item-heading-'+randomText" class="accordion-header">
       <button
           :aria-controls="'#accordion-item-'+randomText"
