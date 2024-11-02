@@ -26,152 +26,17 @@ const { $windowSize } = useNuxtApp();
 
 const data = reactive({
   loaded: false,
-  items: [
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'دریافت',
-        slug: 'receive'
-      },
-      status: {
-        id: 1,
-        title: 'ناموفق',
-        slug: 'error'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-    {
-      code: 'X123',
-      name: 'مهربانی بانک ملت',
-      price: 10000000,
-      date: '1403/02/02',
-      ref: '123456789123456',
-      description: 'هزینه اعتبارسنجی',
-      type: {
-        id: 1,
-        title: 'واریز',
-        slug: 'send'
-      },
-      status: {
-        id: 1,
-        title: 'موفق',
-        slug: 'success'
-      },
-    },
-  ],
+  items: [],
 });
+
+const fetchData = async () => {
+  try {
+    const response = await useFetch('/loan/getUserCredit', { baseURL: config.public.apiBaseUrl });
+    data.items = response;
+    data.loaded = true;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+};
 
 </script>
