@@ -69,7 +69,7 @@
                         <div class="col-sm-12 my-2">
                           <span class="font-size-13">اقساط پرداخت شده:</span>
                           <span
-                              class="fw-bold mx-2 font-size-13">{{ $helper.getCurrency(data.active[activeLoanIndex]['installments']['paid_amount']) }} ريال</span
+                              class="fw-bold mx-2 font-size-13">{{ $helper.getCurrency(data.active[activeLoanIndex]['installments']['paid_amount']) }} ريال</span>
                         </div>
                         <div class="col-sm-12 my-2">
                           <span class="font-size-13">تعداد اقساط پرداخت شده:</span>

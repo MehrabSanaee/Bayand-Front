@@ -107,14 +107,4 @@ const filteredData = computed(() => {
     return false;
   });
 });
-</script><script setup>
-
-defineProps({
-  data: Object,
-});
-
-const {$helper} = useNuxtApp();
-
-const router = useRouter();
-
 </script>
