@@ -25,9 +25,6 @@
                       {{ data.errorsVal.phone }}
                     </span>
                 </div>
-                <div class="col-sm-12 my-2">
-                  <img src="/images/captcha.png" class="w-100" alt="">
-                </div>
                 <div class="col-sm-12 mt-3">
                   <button class="btn btn-lg fw-bold btn-primary d-block w-100 rounded" :class="{'disabled': !data.phoneCheck}" :disabled="!data.phoneCheck" @click="sendCode">
                     <template v-if="data.loaded">
@@ -48,7 +45,7 @@
                     <div class="col-sm-12 d-flex align-items-center justify-content-center">
                       <button class="btn btn-light bg-light border-0 shadow-sm" @click="back">
                         <i class="material-symbols-outlined align-top font-size-20 text-dark" style="cursor: pointer;"
-                           >edit_square</i>
+                        >edit_square</i>
                         {{ data.phone }}
                       </button>
                     </div>
@@ -122,6 +119,8 @@
 </template>
 
 <script setup>
+import {reactive} from "vue";
+
 import {useAuthStore} from "~/stores/auth";
 
 const router = useRouter();
@@ -138,7 +137,7 @@ const data = reactive({
     phone: "",
     code: "",
   },
-  timer: 10,
+  timer: 120,
   codeArray: ["", "", "", "", ""],
   phone: "",
   phoneChanged: true,
@@ -207,16 +206,14 @@ const sendCode = async () => {
   data.loaded = false;
   if (data.phoneChanged) {
     // API Send
-    await $api.create('/auth/code/send', {phone: data.phone}).then((value) => {
+    await $api.create('/auth/sendCode', {phone: data.phone}).then((value) => {
       if (!value.data.status) {
-        data.errorsVal.phone = value.data.data.error;
-        setTimeout(() => {
-          data.loaded = true;
-        }, 1000);
+        data.errorsVal.phone = value.data.error;
+        data.phoneCheck = false;
+        data.loaded = true;
       } else {
         data.loaded = true;
         data.step = 2;
-
         focusElement('number1');
       }
     }).catch((error) => {
@@ -239,16 +236,15 @@ const sendCode = async () => {
 }
 
 const resendCode = async () => {
-  await $api.create('/auth/code/send',{phone: data.phone}).then((value) => {
-    if(value.data.status) {
-      data.errorsVal.phone = value.data.data.error;
-      setTimeout(() => {
-        data.step = 1;
-        data.loaded = true;
-      }, 1000);
+  await $api.create('/auth/sendCode', {phone: data.phone}).then((value) => {
+    if (value.data.status) {
+      data.step = 1;
+      data.loaded = true;
+    } else {
+      data.errorsVal.phone = value.data.error;
     }
-  }).catch((error) => {
-    console.log(error)
+  }).catch((value) => {
+    data.errorsVal.phone = value.data.error;
   });
 
   clearTimer();
@@ -276,24 +272,25 @@ const codeChange = (e, num) => {
 }
 
 const checkCode = async () => {
-    await $api.create('/auth/code/check', {
-      phone: data.phone,
-      code: data.code
-    }).then((value) => {
-      if(value.data.status) {
-        auth.setToken(value.data.data.token);
-
-        auth.init().then(() => {
-          router.push('/auth/register');
-        });
-      }else {
-        data.errorsVal.code = value.data.data.error;
+  console.log(data.code);
+  await $api.create('/auth/verifyCode', {
+    phone: data.phone,
+    code: data.code
+  }).then((value) => {
+    if (value.data.status) {
+      auth.setToken(value.data.token);
+      auth.setUser(value.data.user);
+      if (value.data.status === 'register') {
+        router.push('/auth/register');
+      } else {
+        router.push('/account');
       }
+    } else {
+      data.errorsVal.code = value.data.error;
 
-    }).catch((error) => {
-      console.log(error)
-      // data.errorsVal.code = error.data.data.;
-    })
+    }
+  }).catch(() => {
+  })
 }
 
 const setTimer = () => {
@@ -306,7 +303,6 @@ const setTimer = () => {
 }
 
 const clearTimer = () => {
-  data.timer = 10;
   const interval_id = window.setInterval(() => {
   }, Number.MAX_SAFE_INTEGER);
   for (let i = 1; i < interval_id; i++) {

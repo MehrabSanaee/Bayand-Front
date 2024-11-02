@@ -133,10 +133,9 @@
 <script setup>
 import {reactive} from "vue";
 
+
 import {useAuthStore} from "~/stores/auth";
-
 const router = useRouter();
-
 const auth = useAuthStore();
 
 // Data Block
@@ -144,6 +143,7 @@ const data = reactive({
   loaded: true,
   step: 1,
   check: false,
+  phone: null,
   errorsVal: {
     fname: "",
     lname: "",
@@ -214,19 +214,19 @@ const data = reactive({
   ]
 });
 
-const {$api} = useNuxtApp();
 
+const {$api} = useNuxtApp();
 const validationCheck = (label, type, value) => {
   let error = "";
   if (type === 'fname') {
     if (value === "") {
-      error = label + ' خالی می باشد.';
+      error = label + ' الزامی می باشد.';
     }
   }
 
   if (type === 'lname') {
     if (value === "") {
-      error = label + ' خالی می باشد.';
+      error = label + ' الزامی می باشد.';
     }
   }
 
@@ -236,7 +236,7 @@ const validationCheck = (label, type, value) => {
         error = 'فرمت ' + label + ' اشتباه است.';
       }
     }else {
-      error = label + ' خالی می باشد.';
+      error = label + ' الزامی می باشد.';
     }
   }
 
@@ -247,7 +247,7 @@ const validationCheck = (label, type, value) => {
         error = 'فرمت ' + label + ' اشتباه است.';
       }
     }else {
-      error = label + ' خالی می باشد.';
+      error = label + ' الزامی می باشد.';
     }
   }
 
@@ -325,5 +325,26 @@ const checkCodeMeli = (code) => {
   sum = sum % 11;
   return (sum < 2 && c === sum) || (sum >= 2 && c === (11 - sum));
 };
+
+const submitForm = async () =>{
+  console.log(auth.user.phone);
+  await $api.create('/auth/registerForm', {
+    fname: data.form.fname,
+    lname: data.form.lname,
+    melicode: data.form.melicode,
+    brith: data.form.birth,
+    phone: auth.user.phone,
+  }).then((value) => {
+    if (value.data.status){
+      auth.setUser(value.data.user);
+      router.push('/');
+    } else {
+      data.errorsVal.melicode = value.data.error;
+    }
+
+  }).catch((value) => {
+    data.errorsVal.melicode = value.data.error;
+  });
+}
 
 </script>

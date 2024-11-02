@@ -18,102 +18,16 @@ useHead({
   title: 'لند تک'
 });
 
+const layoutTitle = useState('layoutTitle');
+layoutTitle.value = 'وام های من';
+
 /*definePageMeta({
   middleware: ['auth']
 })*/
-
-const layoutTitle = useState('layoutTitle');
-
-layoutTitle.value = 'وام های من';
-
+const config = useRuntimeConfig();        //Use nuxt.config for get base URL
 const { $windowSize } = useNuxtApp();
-
-const data = reactive({
-  loaded: false,
-  items: [
-    {
-      name: 'مهربانی بانک ملت',
-      number: 1,
-      per: 11000000,
-      date: '1403/02/02',
-      penalty: {
-        type: 1,
-        value: 1000000
-      },
-      price: 10000000,
-      status: {
-        id: 1,
-        title: 'پرداخت شده',
-        slug: 'complete'
-      }
-    },
-    {
-      name: 'مهربانی بانک ملت',
-      number: 2,
-      per: 10000000,
-      date: '1403/02/02',
-      penalty: {
-        type: '',
-        value: '-'
-      },
-      price: 10000000,
-      status: {
-        id: 2,
-        title: 'در انتظار پرداخت',
-        slug: 'pending'
-      }
-    },
-    {
-      name: 'مهربانی بانک ملت',
-      number: 3,
-      per: 10000000,
-      date: '1403/02/02',
-      penalty: {
-        type: 0,
-        value: 1000000
-      },
-      price: 11000000,
-      status: {
-        id: 3,
-        title: 'پرداخت نشده',
-        slug: 'error'
-      }
-    },
-    {
-      name: 'مهربانی بانک ملت',
-      number: 4,
-      per: 10000000,
-      date: '1403/02/02',
-      penalty: {
-        type: 0,
-        value: 1000000
-      },
-      price: 11000000,
-      status: {
-        id: 3,
-        title: 'پرداخت نشده',
-        slug: 'error'
-      }
-    },
-    {
-      name: 'مهربانی بانک ملت',
-      number: 5,
-      per: 10000000,
-      date: '1403/02/02',
-      penalty: {
-        type: 0,
-        value: 1000000
-      },
-      price: 11000000,
-      status: {
-        id: 3,
-        title: 'پرداخت نشده',
-        slug: 'error'
-      }
-    },
-  ],
-});
-
 const { $api } = useNuxtApp();
+const { data } = await useFetch('/loan/userLoans', { baseURL: config.public.apiBaseUrl });
+
 
 </script>

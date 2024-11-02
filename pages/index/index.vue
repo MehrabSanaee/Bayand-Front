@@ -19,7 +19,7 @@ useHead({
 });
 
 definePageMeta({
-  // middleware: ['auth'],
+  middleware: ['auth'],
   layout: 'main'
 })
 
