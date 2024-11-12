@@ -18,9 +18,9 @@ useHead({
   title: 'لند تک'
 });
 
-/*definePageMeta({
+definePageMeta({
   middleware: ['auth']
-})*/
+})
 
 const { $windowSize } = useNuxtApp();
 

@@ -9,7 +9,7 @@
               <nav class="navbar">
                 <div class="navbar-brand ms-5">
                   <nuxt-link to="/">
-                    <img alt="Logo" src="/images/logo-dark.png" style="height: 40px;">
+                    <img alt="Logo" src="/images/logo-text.jpg" style="height: 40px;">
                   </nuxt-link>
                 </div>
               </nav>
@@ -27,12 +27,12 @@
                     <div class="d-flex align-items-start justify-content-center flex-column">
                       <p class="mb-2">
                         <span>
-                                                  امید عزیز خوش آمدی.
+                                               {{user.fname}} عزیز خوش آمدی
                         </span>
 
                         <font-icon class="mx-1" name="angle-down" size="20" type="filled"/>
                       </p>
-                      <p class="m-0 number-format">09121234567</p>
+                      <p class="m-0 number-format">{{user.phone}}</p>
                     </div>
                   </a>
                   <ul class="dropdown-menu dropdown-menu-end">
@@ -88,7 +88,7 @@
                 <div class="d-flex align-items-start justify-content-center flex-column">
                   <p class="mb-2">
                         <span>
-                                                  امید عزیز خوش آمدی.
+                                                   عزیز خوش آمدی.{{user.fname}}
                         </span>
                   </p>
                   <p class="m-0 number-format">09121234567</p>
@@ -226,15 +226,15 @@ const props = defineProps({
     default: ''
   }
 });
-
-onMounted(() => {
+// Auth store
+const auth = useAuthStore();
+const authStore = useAuthStore();
+const user = authStore.getUser();
+onMounted(async () => {
   if (document.querySelector('body').classList.contains('bg-light')) {
     document.querySelector('body').classList.remove("bg-light")
   }
 });
-
-// Auth store
-const auth = useAuthStore();
 
 const changeMenu = () => {
   data.menu = !data.menu;

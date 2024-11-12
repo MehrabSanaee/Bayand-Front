@@ -8,8 +8,8 @@
 <script setup>
 import Step1 from "~/pages/account/request/create/includes/steps/step1.vue";
 import Step2 from "~/pages/account/request/create/includes/steps/step2.vue";
-import Step3 from "~/pages/account/request/create/includes/steps/step3.vue";
-import Step4 from "~/pages/account/request/create/includes/steps/step4.vue";
+import Step3 from "~/pages/account/request/create/includes/steps/step4.vue";
+import Step4 from "~/pages/account/request/create/includes/steps/step5.vue";
 defineProps({
   data: Object,
 });

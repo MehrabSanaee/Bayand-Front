@@ -29,14 +29,16 @@ const data = reactive({
   items: [],
 });
 
-const fetchData = async () => {
+const config = useRuntimeConfig();
+onMounted(async () => {
   try {
     const response = await useFetch('/loan/getUserCredit', { baseURL: config.public.apiBaseUrl });
-    data.items = response;
-    data.loaded = true;
+    console.log(response);
+    // data.items = response;
+    // data.loaded = true;
   } catch (error) {
     console.error('Error fetching data:', error);
   }
-};
+});
 
 </script>

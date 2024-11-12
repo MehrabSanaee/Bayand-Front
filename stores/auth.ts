@@ -49,12 +49,15 @@ export const useAuthStore = defineStore('auth', {
                 headers: {
                     Authorization: `Bearer ${this.token}`,
                 },
-            }).then((value: { data: { data: null; }; }) => {
+            }).then((value: { data: { data: any; }; }) => {
                 this.setUser(value.data.data);
             }).catch((error: any) => {
                 console.error('Failed to fetch user:', error)
                 this.logout()
             })
+        },
+        getUser() {
+            return this.user;
         },
     },
 })

@@ -12,7 +12,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseUrl: 'http://127.0.0.1:8000/api'
+      apiBaseUrl: 'http://127.0.0.1:8000/api',
+      baseUrl: 'http://127.0.0.1:8000',
     }
   },
   app: {
