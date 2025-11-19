@@ -1,1 +1,0 @@
-{"file":"virtual_public-DfPvutVI.js","mappings":";AAAuD,MAAe,aAAA,gBAAgB,uBAAuB;","names":[],"sources":["../../../../virtual:public?%2Fimages%2Flogo-text.jpg"],"sourcesContent":["import { publicAssetsURL } from '#internal/nuxt/paths';export default publicAssetsURL(\"/images/logo-text.jpg\")"],"version":3}

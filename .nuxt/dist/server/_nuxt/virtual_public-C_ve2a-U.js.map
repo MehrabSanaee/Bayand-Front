@@ -1,1 +1,0 @@
-{"version":3,"file":"virtual_public-C_ve2a-U.js","sources":["../../../../virtual:public?%2Fimages%2Fshapes%2Fhand-mobile.png"],"sourcesContent":["import { publicAssetsURL } from '#internal/nuxt/paths';export default publicAssetsURL(\"/images/shapes/hand-mobile.png\")"],"names":[],"mappings":";AAAuD,MAAe,aAAA,gBAAgB,gCAAgC;"}

@@ -1,1 +1,0 @@
-import{u as a,c as r,e as s,f as c,g as m,o as t}from"./BDY0sig4.js";import{u as n}from"./kieP19wa.js";import u from"./CdqRNCZR.js";const k={__name:"index",setup(i){const{$windowSize:o}=a();return n({title:"ورود"}),(l,p)=>{var e;return t(),r("div",null,[(e=s(o))!=null&&e.widthCheck(["sm","md","lg","xl"])?(t(),c(u,{key:0})):m("",!0)])}}};export{k as default};

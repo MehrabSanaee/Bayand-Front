@@ -1,1 +1,0 @@
-export { default } from "file:///C:/Users/Admin/Desktop/Lend/node_modules/@nuxt/vite-builder/dist/runtime/vite-node.mjs"

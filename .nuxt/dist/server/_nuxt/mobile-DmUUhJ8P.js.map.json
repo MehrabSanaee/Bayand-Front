@@ -1,1 +1,0 @@
-{"file":"mobile-DmUUhJ8P.js","mappings":";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAUe,cAAY;;;;;;;;;;;","names":[],"sources":["../../../../pages/index/includes/mobile.vue"],"sourcesContent":["<template>\r\n\r\n</template>\r\n\r\n<script setup>\r\n\r\ndefineProps({\r\n  data: Object,\r\n});\r\n\r\nconst router = useRouter();\r\n\r\n</script>\r\n"],"version":3}

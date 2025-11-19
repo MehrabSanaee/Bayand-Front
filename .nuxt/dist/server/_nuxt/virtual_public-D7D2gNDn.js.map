@@ -1,1 +1,0 @@
-{"version":3,"file":"virtual_public-D7D2gNDn.js","sources":["../../../../virtual:public?%2Fimages%2Fshapes%2Fempty.webp"],"sourcesContent":["import { publicAssetsURL } from '#internal/nuxt/paths';export default publicAssetsURL(\"/images/shapes/empty.webp\")"],"names":[],"mappings":";AAAuD,MAAe,aAAA,gBAAgB,2BAA2B;"}
