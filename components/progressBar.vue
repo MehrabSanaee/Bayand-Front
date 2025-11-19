@@ -1,15 +1,6 @@
 <template>
   <div class="progress-circle-container">
     <svg viewBox="0 0 36 36" class="circular-chart">
-
-      <!-- بخش تکمیل‌شده: رنگ اصلی -->
-      <path
-          class="circle done"
-          d="M18 2.0845
-           a 15.9155 15.9155 0 0 1 0 31.831
-           a 15.9155 15.9155 0 0 1 0 -31.831"
-          :stroke-dasharray="`${progress}, 100`"
-      />
       <!-- بخش باقی‌مانده: سبز -->
       <path
           class="circle remain"
@@ -20,6 +11,15 @@
           :stroke-dasharray="`${100 - (parseFloat(progress))}, 100`"
           :stroke-dashoffset="progress"
       />
+      <!-- بخش تکمیل‌شده: رنگ اصلی -->
+      <path
+          class="circle done"
+          d="M18 2.0845
+           a 15.9155 15.9155 0 0 1 0 31.831
+           a 15.9155 15.9155 0 0 1 0 -31.831"
+          :stroke-dasharray="`${progress}, 100`"
+      />
+
 
       <text x="18" y="20.35" class="percentage">{{ progress }}%</text>
     </svg>
@@ -60,11 +60,11 @@ const progress = ref(props.value);
 }
 
 .done {
-  stroke: var(--bs-primary-bg-subtle); /* رنگ بخش تکمیل‌شده */
+  stroke:var(--bs-primary);  /* رنگ بخش تکمیل‌شده */
 }
 
 .remain {
-  stroke: var(--bs-primary); /* رنگ بخش باقی‌مانده */
+  stroke:var(--bs-primary-bg-subtle);  /* رنگ بخش باقی‌مانده */
   stroke-dashoffset: 0;
   transform-origin: 50% 50%;
 }

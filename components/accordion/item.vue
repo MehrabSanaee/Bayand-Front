@@ -1,60 +1,94 @@
 <template>
-  <div class="accordion-item border border-1 rounded my-2" :class="[{'border-primary': show},{'border-light': !show}]">
-    <h2 :id="'accordion-item-heading-'+randomText" class="accordion-header">
-      <button
-          :aria-controls="'#accordion-item-'+randomText"
-          :data-bs-target="'#accordion-item-'+randomText" aria-expanded="false" class="accordion-button fw-bold font-size-18 d-flex align-items-center justify-content-between bg-light" :class="[{'rounded-top-2': show},{'rounded-2': !show}]" data-bs-toggle="collapse"
-          type="button"
-          @click="toggleCollapses('accordion-item-'+randomText)"
-      >
-        <span>
-          {{ title }}
-          </span>
-        <font-icon color="#3022BB" :name=" show ? 'angle-up-circle' : 'angle-down-circle' " size="25" type="filled"/>
-      </button>
-    </h2>
-    <div :id="'accordion-item-'+randomText" :aria-labelledby="'accordion-item-heading-'+randomText"
-         :class="{'show': show}" :data-bs-parent="'#' + accordion"
-         class="accordion-collapse collapse">
-      <div class="accordion-body">
-        <slot/>
-      </div>
+  <div class="h-accordion-item" :class="[{'border-primary': isActive},{'border-light': !isActive}]">
+    <button
+        class="h-accordion-header d-flex align-items-center justify-content-between fw-bold font-size-18 bg-light"
+        :aria-expanded="isActive"
+        @click="toggleItem"
+    >
+      <span>{{ title }}</span>
+      <template v-if="$windowSize?.widthCheck(['sm','md','lg','xl'])">
+        <font-icon name="angle-down" v-if="!isActive" size="20" color="#222" type="filled" />
+        <font-icon name="angle-up" v-if="isActive" size="20" color="#222" type="filled" />
+      </template>
+      <template v-if="$windowSize?.widthCheck(['xs'])">
+        <font-icon name="angle-down-circle" v-if="!isActive" size="30" color="#837AD6" type="regular" />
+        <font-icon name="angle-up-circle" v-if="isActive" size="30" color="#3022BB" type="filled" />
+      </template>
+    </button>
+    <div
+        class="h-accordion-content"
+        ref="content"
+        :style="contentStyle"
+    >
+      <slot />
     </div>
   </div>
 </template>
 
 <script setup>
-import {ref} from 'vue';
+import {inject, computed, ref, onMounted} from 'vue';
+
+const { $windowSize} = useNuxtApp();
 
 const props = defineProps({
-  visible: {
-    type: Boolean,
-    default: false,
-  },
-  faq: {
-    type: Boolean,
-    default: false,
-  },
   title: {
     type: String,
     required: true,
   },
-  text: {
-    type: String,
-    default: 'Default Text',
+  index: {
+    type: Number,
+    required: true,
   },
-  accordion: {
-    type: String,
-    default: "accordion"
+  visible: {
+    type: Boolean,
+    default: false, // به صورت پیش‌فرض بسته است
+  },
+});
+
+const {activeIndex, toggle} = inject('accordion');
+const isActive = computed(() => activeIndex.value === props.index);
+
+// محاسبه ارتفاع محتوا برای اعمال انیمیشن
+const content = ref(null);
+const contentStyle = computed(() => ({
+  maxHeight: isActive.value ? `${content.value.scrollHeight}px` : '0',
+  overflow: 'hidden',
+  transition: 'max-height 0.3s ease',
+}));
+
+// مقداردهی اولیه بر اساس prop visible
+onMounted(() => {
+  if (props.visible) {
+    toggle(props.index);
   }
 });
 
-const show = ref(props.visible);
-const randomText = ref(Math.ceil(Math.random() * 1000) + '' + Math.ceil(Math.random() * 1000));
-
-function toggleCollapses(id) {
-  // Emit the toggle event to collapse/expand other items
-  show.value = !show.value;
+function toggleItem() {
+  toggle(props.index);
 }
 </script>
 
+<style scoped>
+.h-accordion-item {
+  border: 2px solid #8BACF1;
+  margin: 10px 0;
+  border-radius: .5rem;
+}
+
+.h-accordion-header {
+  width: 100%;
+  background: #FFF;
+  font-weight: bold;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: .5rem .5rem 0 0 ;
+}
+
+.h-accordion-content {
+  padding: 0 15px; /* تنظیم فضای داخلی */
+  background: #fff;
+  border-radius: .5rem;
+}
+</style>

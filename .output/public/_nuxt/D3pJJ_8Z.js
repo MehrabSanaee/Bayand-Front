@@ -1,0 +1,5 @@
+import{_ as c}from"./DlAUqK2U.js";import{i as n,o as r,c as t,a as e,ad as l,e as a,t as p}from"./BDY0sig4.js";const d={class:"progress-circle-container"},_={viewBox:"0 0 36 36",class:"circular-chart"},i=["stroke-dasharray","stroke-dashoffset"],h=["stroke-dasharray"],f={x:"18",y:"20.35",class:"percentage"},m={__name:"progressBar",props:{value:{type:Number,default:0}},setup(o){const s=n(o.value);return(y,g)=>(r(),t("div",d,[(r(),t("svg",_,[e("path",{class:"circle remain",d:`M18 2.0845\r
+           a 15.9155 15.9155 0 0 1 0 31.831\r
+           a 15.9155 15.9155 0 0 1 0 -31.831`,style:l(`transform: rotate(-${360-parseFloat(a(s))/100*360}deg)`),"stroke-dasharray":`${100-parseFloat(a(s))}, 100`,"stroke-dashoffset":a(s)},null,12,i),e("path",{class:"circle done",d:`M18 2.0845\r
+           a 15.9155 15.9155 0 0 1 0 31.831\r
+           a 15.9155 15.9155 0 0 1 0 -31.831`,"stroke-dasharray":`${a(s)}, 100`},null,8,h),e("text",f,p(a(s))+"%",1)]))]))}},x=c(m,[["__scopeId","data-v-ea6e589c"]]);export{x as P};

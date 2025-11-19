@@ -166,7 +166,7 @@ header.main {
 
 header.account {
   height: auto;
-  padding: 20px 0;
+  padding: 10px 0;
   border: 1px solid #DDD;
 }
 
@@ -459,7 +459,7 @@ section.service-section {
 
 .offcanvas-body {
   padding: 50px 0 0 0;
-  overflow-y: visible;
+  overflow-y: auto;
 }
 
 .spinner-border {
@@ -712,4 +712,32 @@ section.service-section {
 .offcanvas-item {
   height: auto !important;
   border-radius: 2rem 2rem 0 0  !important;
+}
+
+.btn {
+  height: 56px !important;
+  line-height: 35px;
+}
+
+.btn.badge {
+  height: 40px !important;
+  line-height: 20px;
+}
+
+.btn-outline-info.bg-info-subtle:hover {
+  background-color: var(--bs-btn-hover-bg) !important;
+  color: #FFF;
+}
+
+.btn-outline-danger.bg-danger-subtle:hover {
+  background-color: var(--bs-btn-hover-bg) !important;
+  color: #222;
+}
+
+.input-group {
+  padding: 0 2px;
+}
+
+.badge.disabled {
+  filter: grayscale(100%);
 }

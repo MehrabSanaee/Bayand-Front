@@ -190,11 +190,11 @@ const data = reactive({
       title: 'فروشگاه ها',
       icon: 'store'
     },
-    {
-      path: '/account/transaction',
-      title: 'تراکنش های من',
-      icon: 'coin-card-transfer'
-    },
+    // {
+    //   path: '/account/transaction',
+    //   title: 'تراکنش های من',
+    //   icon: 'coin-card-transfer'
+    // },
     {
       path: '/account/ticket',
       title: 'پشتیبانی',
@@ -231,10 +231,11 @@ const auth = useAuthStore();
 const changeMenu = () => {
   data.menu = !data.menu;
 }
-
+const router = useRouter();
 // Logout method
 const logoutAccount = () => {
   auth.logout(); // Use Pinia store action for logout
+  router.push('/auth/login');
 };
 </script>
 

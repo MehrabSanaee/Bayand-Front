@@ -1,60 +1,87 @@
 <template>
-  <div class="accordion-item border-1 border-dashed border-light rounded my-2">
-    <h2 :id="'accordion-item-heading-'+randomText" class="accordion-header">
-      <button
-          :aria-controls="'#accordion-item-'+randomText"
-          :data-bs-target="'#accordion-item-'+randomText" aria-expanded="false" class="accordion-button bg-transparent fw-bold font-size-18 d-flex align-items-center justify-content-between" data-bs-toggle="collapse"
-          type="button"
-          @click="toggleCollapses('accordion-item-'+randomText)"
-      >
-        <span>
-          {{ title }}
-          </span>
-        <font-icon color="#3022BB" :name=" show ? 'angle-up-circle' : 'angle-down-circle' " size="25" type="filled"/>
-      </button>
-    </h2>
-    <div :id="'accordion-item-'+randomText" :aria-labelledby="'accordion-item-heading-'+randomText"
-         :class="{'show': show}" :data-bs-parent="'#' + accordion"
-         class="accordion-collapse collapse">
-      <div class="accordion-body">
-        <slot/>
-      </div>
+  <div class="h-accordion-item" :class="[{'border-1 border-dashed border-light rounded': isActive},{'border-0': !isActive}]">
+    <button
+        class="h-accordion-header d-flex align-items-start fw-bold font-size-16"
+        :class="[{'py-3': isActive},{'py-2': !isActive}]"
+        :aria-expanded="isActive"
+        @click="toggleItem"
+    >
+      <font-icon color="#3022BB" class="ms-2" :name=" isActive ? 'angle-up-circle' : 'angle-down-circle' " size="25" :type=" isActive ? 'filled' : 'regular' "/>
+      <span style="text-align: right;">{{ title }}</span>
+
+    </button>
+    <div
+        class="h-accordion-content"
+        ref="content"
+        :style="contentStyle"
+    >
+      <slot />
     </div>
   </div>
 </template>
 
 <script setup>
-import {ref} from 'vue';
+import {inject, computed, ref, onMounted} from 'vue';
 
 const props = defineProps({
-  visible: {
-    type: Boolean,
-    default: false,
-  },
-  faq: {
-    type: Boolean,
-    default: false,
-  },
   title: {
     type: String,
     required: true,
   },
-  text: {
-    type: String,
-    default: 'Default Text',
+  index: {
+    type: Number,
+    required: true,
   },
-  accordion: {
-    type: String,
-    default: "accordion"
+  visible: {
+    type: Boolean,
+    default: false, // به صورت پیش‌فرض بسته است
+  },
+});
+
+const {activeIndex, toggle} = inject('accordion');
+const isActive = computed(() => activeIndex.value === props.index);
+
+// محاسبه ارتفاع محتوا برای اعمال انیمیشن
+const content = ref(null);
+const contentStyle = computed(() => ({
+  maxHeight: isActive.value ? `${content.value.scrollHeight}px` : '0',
+  overflow: 'hidden',
+  transition: 'max-height 0.3s ease',
+}));
+
+// مقداردهی اولیه بر اساس prop visible
+onMounted(() => {
+  if (props.visible) {
+    toggle(props.index);
   }
 });
 
-const show = ref(props.visible);
-const randomText = ref(Math.ceil(Math.random() * 1000) + '' + Math.ceil(Math.random() * 1000));
-
-function toggleCollapses(id) {
-  // Emit the toggle event to collapse/expand other items
-  show.value = !show.value;
+function toggleItem() {
+  toggle(props.index);
 }
 </script>
 
+<style scoped>
+.h-accordion-item {
+  border: 2px solid #8BACF1;
+  margin: 10px 0;
+  border-radius: .5rem;
+}
+
+.h-accordion-header {
+  width: 100%;
+  background: #FFF;
+  font-weight: bold;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: .5rem .5rem 0 0 ;
+}
+
+.h-accordion-content {
+  padding: 0 15px; /* تنظیم فضای داخلی */
+  background: #fff;
+  border-radius: .5rem;
+}
+</style>

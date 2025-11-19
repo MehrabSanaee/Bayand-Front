@@ -1,0 +1,1 @@
+{"version":3,"file":"virtual_public-Dx3FDll8.js","sources":["../../../../virtual:public?%2Fimages%2Fuser.svg"],"sourcesContent":["import { publicAssetsURL } from '#internal/nuxt/paths';export default publicAssetsURL(\"/images/user.svg\")"],"names":[],"mappings":";AAAuD,MAAe,aAAA,gBAAgB,kBAAkB;"}

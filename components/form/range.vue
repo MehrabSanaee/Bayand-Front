@@ -13,9 +13,8 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from 'vue';
+import { defineProps, defineEmits, computed } from 'vue';
 
-// Props for v-model
 const props = defineProps({
   modelValue: {
     type: Number,
@@ -37,18 +36,18 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue']);
 
-// Update the slider value and emit the change to the parent component
 const updateValue = (value) => {
-  emit('update:modelValue', Number(value));
+  const numericValue = Number(value);
+  const clampedValue = Math.max(props.min, Math.min(props.max, numericValue));
+  emit('update:modelValue', clampedValue);
 };
 
-// Computed property to dynamically update the background of the slider
 const sliderBackground = computed(() => {
+  const percentage = ((props.modelValue - props.min) / (props.max - props.min)) * 100;
   return {
-    background: `linear-gradient(to left, #3b2ddb ${props.modelValue / props.max * 100}%, #e9ecef ${props.modelValue / props.max * 100}%)`,
+    background: `linear-gradient(to left, #3b2ddb ${percentage}%, #e9ecef ${percentage}%)`,
   };
 });
-
 </script>
 
 <style scoped>

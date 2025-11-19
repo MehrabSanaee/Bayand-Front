@@ -12,7 +12,7 @@
                   </span>
               </div>
               <div class="col-2 d-flex align-items-center justify-content-center p-0">
-                <font-icon :name=" showData ? 'angle-up-circle' : 'angle-down-circle'" class="align-middle" size="25" type="regular" color="#7F848D" />
+                <font-icon :name=" showData ? 'angle-up' : 'angle-down'" class="align-middle" size="15" type="regular" color="#7F848D" />
               </div>
             </div>
           </div>

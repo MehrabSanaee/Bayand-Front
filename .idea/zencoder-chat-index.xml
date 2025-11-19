@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ai.zencoder.plugin.chat.index">
+    <option name="chatMetadata" value="{&quot;cfd7d8ff-2346-4d05-ad49-a7ed2d923e03&quot;:{&quot;id&quot;:&quot;cfd7d8ff-2346-4d05-ad49-a7ed2d923e03&quot;,&quot;title&quot;:&quot;پروژه من را بررسی کن و ایرادات آن را بگو&quot;,&quot;createdAt&quot;:1758098375895,&quot;updatedAt&quot;:1758098384182,&quot;isAgent&quot;:true,&quot;messageCount&quot;:2,&quot;lastMessagePreview&quot;:&quot;**Identifying Component Issues**\n\nI need to find some potential issues in the component. First, I no...&quot;},&quot;93154d94-418d-4027-a809-d29f67920a07&quot;:{&quot;id&quot;:&quot;93154d94-418d-4027-a809-d29f67920a07&quot;,&quot;title&quot;:&quot;پروژه من را بررسی کن و ایرادات حیاتی را به من بگو&quot;,&quot;createdAt&quot;:1758098280389,&quot;updatedAt&quot;:1758098315354,&quot;isAgent&quot;:true,&quot;messageCount&quot;:2,&quot;lastMessagePreview&quot;:&quot;Could not establish websocket connection. Please try again later.&quot;}}" />
+  </component>
+</project>

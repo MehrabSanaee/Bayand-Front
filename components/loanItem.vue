@@ -1,29 +1,37 @@
 <template>
   <div class="card rounded position-relative">
-    <div class="card-body p-0">
+    <div class="card-body p-0 py-3">
       <div :aria-controls="'loan-' + randId"
            :class="[{'h-180-px': $windowSize?.widthCheck(['sm','md','lg','xl'])}]"
            :data-bs-target="'#loan-' + randId" aria-expanded="false"
            class="loan-item d-flex align-items-center justify-content-center flex-column"
            data-bs-toggle="collapse" @click="toggleShow">
-        <img :src="image" alt="" class="my-2">
+        <img :src="image" alt="" width="60px" height="60px" style="border:1px solid rgba(0,0,0,0.175); border-radius: 0.5rem;" class="my-2">
         <span class="fw-bold mx-5 font-size-16 my-2">{{ text }}</span>
         <span class="fw-bold text-primary mx-5 font-size-15 my-2">حداکثر {{ $helper.getCurrency(price) }} ریال</span>
         <template v-if="$windowSize?.widthCheck(['sm','md','lg','xl'])">
-          <font-icon v-if="!show" class="position-absolute text-center" color="#837AD6"
-                     name="angle-down-circle" size="30" style="left: 0;top: 92%;right: 0;"
-                     type="regular"/>
-          <font-icon v-if="show" class="position-absolute text-center" color="#3022BB"
-                     name="angle-up-circle" size="30" style="left: 0;top: 97%;right: 0;"
-                     type="filled"/>
+          <button v-if="!show" class="btn btn-outline-primary position-absolute text-center w-30-px h-30-px rounded-circle  d-flex align-items-center justify-content-center m-auto left-0-px right-0-px" :class="[{'bg-primary': show},{'border-primary-subtle': !show}]" :style="!show ? 'background-color:#FFF !important;top: 92% !important;' : ''">
+            <font-icon color="#ACA7E4"
+                       name="angle-down" size="20" style="left: 0;right: 0;"
+                       type="regular"/>
+          </button>
+          <button v-if="show" class="btn btn-outline-primary position-absolute text-center w-30-px h-30-px rounded-circle  d-flex align-items-center justify-content-center m-auto left-0-px right-0-px" :class="[{'bg-primary': show},{'border-primary-subtle': !show}]" :style="!show ? 'background-color:#FFF !important;' : 'top: 97% !important;'">
+            <font-icon class="" color="#FFF"
+                       name="angle-up" size="20"
+                       type="regular"/>
+          </button>
         </template>
         <template v-if="$windowSize?.widthCheck(['xs'])">
-          <font-icon v-if="!show" class="position-absolute text-center" color="#837AD6"
-                     name="angle-down-circle" size="30" style="top: 92%;left: 0;right: 0;margin: auto;"
-                     type="regular"/>
-          <font-icon v-if="show" class="position-absolute text-center" color="#3022BB"
-                     name="angle-up-circle" size="30" style="top: 97%;left: 0;right: 0;margin: auto;"
-                     type="filled"/>
+          <button v-if="!show" class="btn btn-outline-primary position-absolute text-center w-30-px h-30-px rounded-circle  d-flex align-items-center justify-content-center m-auto left-0-px right-0-px" :class="[{'bg-primary': show},{'border-primary-subtle': !show}]" :style="!show ? 'background-color:#FFF !important;top: 92% !important;' : ''">
+            <font-icon color="#ACA7E4"
+                       name="angle-down" size="20" style="left: 0;right: 0;"
+                       type="regular"/>
+          </button>
+          <button v-if="show" class="btn btn-outline-primary position-absolute text-center w-30-px h-30-px rounded-circle  d-flex align-items-center justify-content-center m-auto left-0-px right-0-px" :class="[{'bg-primary': show},{'border-primary-subtle': !show}]" :style="!show ? 'background-color:#FFF !important;' : 'top: 97% !important;'">
+            <font-icon class="" color="#FFF"
+                       name="angle-up" size="20"
+                       type="regular"/>
+          </button>
         </template>
       </div>
       <div :id="'loan-' + randId" :class="{'show': show}" class="collapse rounded bg-white p-3">
