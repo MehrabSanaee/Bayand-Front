@@ -1,0 +1,14 @@
+// 1. بازنویسی متغیرهای رنگ Bootstrap
+$primary: #3022BB; // رنگ اصلی
+$secondary: #151515;
+$success: #00C853;
+$info: #03A9F4;
+$warning: #FFC107;
+$danger: #D32F2F;
+$light: #9FA5B0;
+$dark: #343a40;
+
+// می‌توانید متغیرهای بیشتر را بر اساس نیاز خود بازنویسی کنید
+
+// وارد کردن Bootstrap
+@import 'bootstrap/scss/bootstrap';
