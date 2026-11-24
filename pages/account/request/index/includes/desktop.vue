@@ -71,7 +71,7 @@
 
         <div class="col-sm-3" >
      
-          <loan-item :show="true" :image="'/images/blu.png'"  :price="850000000" :text="'وام بلوبانک'">
+          <loan-item :show="true" :image="'/images/blu.png'"  :price="2650000000" :text="'وام بلوبانک'">
             <div class="row">
               <div class="col-sm-12 my-2 d-flex align-items-center font-size-14 fw-bold justify-content-center">
                 <span class="mx-1">حداکثر دوره بازپرداخت:</span>
@@ -79,7 +79,7 @@
               </div>
               <div class="col-sm-12 my-2 d-flex align-items-center font-size-13 justify-content-center">
                 <span class="mx-1 text-center">
-                  {{ `وام بانکی تا سقف 85 میلیون تومان صرفا جهت خرید کالا یا خدمات از فروشگاه های طرف قرارداد بایند` }}
+                  {{ `وام بانکی تا سقف 265 میلیون تومان صرفا جهت خرید کالا یا خدمات از فروشگاه های طرف قرارداد بایند` }}
                 </span>
               </div>
               <div class="col-sm-12 my-2">
