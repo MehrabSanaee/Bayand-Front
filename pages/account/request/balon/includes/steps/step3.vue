@@ -830,71 +830,50 @@ const evaluateInstallmentFormula = (formula, amount, loanDue, interestRate) => {
   }
 };
 
-// Helper functions to get min and max amounts for the range slider
-const getMinAmount = () => {
-  if (!data.value) return 10000000; // Default fallback
-  
-  // Check if data is nested in a response structure
-  let policiesData = data.value;
-  
-  // Handle case where data.value is an object with numeric keys (like {0: {...}, 1: {...}, ...})
-  if (data.value && typeof data.value === 'object' && !Array.isArray(data.value)) {
-    const keys = Object.keys(data.value);
-    const numericKeys = keys.filter(key => !isNaN(parseInt(key)) && key !== 'authVerfiy');
-    
+// Policies come from the bank service (/balon/loan-policies); amounts there are in million Toman.
+const RIAL_PER_UNIT = 10000000;
+
+const policiesList = computed(() => {
+  const raw = data.value;
+  if (!raw || typeof raw !== 'object') return [];
+  let list = [];
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else {
+    const numericKeys = Object.keys(raw).filter(key => !isNaN(parseInt(key)));
     if (numericKeys.length > 0) {
-      policiesData = numericKeys.map(key => data.value[key]);
-    } else if (data.value.data && Array.isArray(data.value.data)) {
-      policiesData = data.value.data;
-    } else if (data.value.policies && Array.isArray(data.value.policies)) {
-      policiesData = data.value.policies;
-    } else if (data.value.results && Array.isArray(data.value.results)) {
-      policiesData = data.value.results;
+      list = numericKeys.map(key => raw[key]);
+    } else if (Array.isArray(raw.data)) {
+      list = raw.data;
+    } else if (Array.isArray(raw.policies)) {
+      list = raw.policies;
+    } else if (Array.isArray(raw.results)) {
+      list = raw.results;
+    } else if (raw.amount) {
+      list = [raw];
     }
   }
-  
-  if (Array.isArray(policiesData)) {
-    // Find the minimum amount from all policies
-    const minAmount = Math.min(...policiesData.map(policy => policy.amount.lower));
-    return minAmount * 10000000; // Convert to rials (from millions)
-  } else if (policiesData && policiesData.amount) {
-    return policiesData.amount.lower * 10000000;
-  }
-  
-  return 10000000; // Default fallback
+  return list.filter(p => p && p.amount);
+});
+
+// Smallest amount (rial) allowed by the bank
+const getMinAmount = () => {
+  const list = policiesList.value;
+  if (list.length === 0) return 10000000;
+  return Math.min(...list.map(p => {
+    const lower = Number(p.amount.lower) * RIAL_PER_UNIT;
+    return String(p.amount.bounds).startsWith('(') ? lower + RIAL_PER_UNIT : lower;
+  }));
 };
 
+// Largest amount (rial) allowed by the bank (exclusive upper bound -> one unit less)
 const getMaxAmount = () => {
-  if (!data.value) return 1000000000; // Default fallback
-  
-  // Check if data is nested in a response structure
-  let policiesData = data.value;
-  
-  // Handle case where data.value is an object with numeric keys (like {0: {...}, 1: {...}, ...})
-  if (data.value && typeof data.value === 'object' && !Array.isArray(data.value)) {
-    const keys = Object.keys(data.value);
-    const numericKeys = keys.filter(key => !isNaN(parseInt(key)) && key !== 'authVerfiy');
-    
-    if (numericKeys.length > 0) {
-      policiesData = numericKeys.map(key => data.value[key]);
-    } else if (data.value.data && Array.isArray(data.value.data)) {
-      policiesData = data.value.data;
-    } else if (data.value.policies && Array.isArray(data.value.policies)) {
-      policiesData = data.value.policies;
-    } else if (data.value.results && Array.isArray(data.value.results)) {
-      policiesData = data.value.results;
-    }
-  }
-  
-  if (Array.isArray(policiesData)) {
-    // Find the maximum amount from all policies
-    const maxAmount = Math.max(...policiesData.map(policy => policy.amount.upper)) * 10000000;
-    return Math.min(maxAmount, 1000000000); // Cap to 850,000,000 rials
-  } else if (policiesData && policiesData.amount) {
-    return Math.min(policiesData.amount.upper * 10000000, 1000000000);
-  }
-  
-  return 1000000000; // Default fallback
+  const list = policiesList.value;
+  if (list.length === 0) return 1000000000;
+  return Math.max(...list.map(p => {
+    const upper = Number(p.amount.upper) * RIAL_PER_UNIT;
+    return String(p.amount.bounds).endsWith(')') ? upper - RIAL_PER_UNIT : upper;
+  }));
 };
 
 const checkPayAbility = () => {
@@ -963,6 +942,12 @@ const submitForm = async () => {
     });
     
     
+    if (storeResponse.error.value) {
+      submitError.value.status = true;
+      submitError.value.message = storeResponse.error.value.data?.message || 'خطا در ثبت درخواست';
+      return;
+    }
+
     if(storeResponse.data.value.status === 'success'){
       changeStep(4);
       // console.log(storeResponse);
@@ -974,79 +959,15 @@ const submitForm = async () => {
 };
 
 const formatRange = (event) => {
-  let value = parseInt(event.target.value.replace(/,/g, ''), 10) || 0;
-  
-  // Enforce absolute maximum cap at 850,000,000
-  if (value > 1000000000) {
-    value = 1000000000;
+  let value = parseInt(String(event.target.value).replace(/,/g, ''), 10) || 0;
+  const min = getMinAmount();
+  const max = getMaxAmount();
+  if (value > max) {
+    value = max;
+  } else if (value < min) {
+    value = min;
   }
-  
-  if (data.value) {
-    // Check if data is nested in a response structure
-    let policiesData = data.value;
-    
-    // Handle case where data.value is an object with numeric keys (like {0: {...}, 1: {...}, ...})
-    if (data.value && typeof data.value === 'object' && !Array.isArray(data.value)) {
-      const keys = Object.keys(data.value);
-      const numericKeys = keys.filter(key => !isNaN(parseInt(key)) && key !== 'authVerfiy');
-      
-      if (numericKeys.length > 0) {
-        policiesData = numericKeys.map(key => data.value[key]);
-      } else if (data.value.data && Array.isArray(data.value.data)) {
-        policiesData = data.value.data;
-      } else if (data.value.policies && Array.isArray(data.value.policies)) {
-        policiesData = data.value.policies;
-      } else if (data.value.results && Array.isArray(data.value.results)) {
-        policiesData = data.value.results;
-      }
-    }
-    
-    if (Array.isArray(policiesData)) {
-      // Find the appropriate policy based on current amount
-      const currentAmountInMillions = value / 10000000;
-      const selectedPolicy = policiesData.find(policy => {
-        const amountLower = policy.amount.lower;
-        const amountUpper = policy.amount.upper;
-        const bounds = policy.amount.bounds;
-        
-        let isInRange = false;
-        if (bounds === "[)") {
-          isInRange = currentAmountInMillions >= amountLower && currentAmountInMillions < amountUpper;
-        } else if (bounds === "[]") {
-          isInRange = currentAmountInMillions >= amountLower && currentAmountInMillions <= amountUpper;
-        } else if (bounds === "()") {
-          isInRange = currentAmountInMillions > amountLower && currentAmountInMillions < amountUpper;
-        } else if (bounds === "(]") {
-          isInRange = currentAmountInMillions > amountLower && currentAmountInMillions <= amountUpper;
-        }
-        
-        return isInRange;
-      });
-      
-      if (selectedPolicy) {
-        const maxAmount = selectedPolicy.amount.upper * 10000000; // Convert back to rials
-        const minAmount = selectedPolicy.amount.lower * 10000000;
-        
-        if (value > maxAmount) {
-          value = maxAmount;
-        } else if (value < minAmount) {
-          value = minAmount;
-        }
-      }
-    } else if (policiesData && policiesData.amount) {
-      // If policiesData is a single policy object
-      const maxAmount = policiesData.amount.upper * 10000000;
-      const minAmount = policiesData.amount.lower * 10000000;
-      
-      if (value > maxAmount) {
-        value = maxAmount;
-      } else if (value < minAmount) {
-        value = minAmount;
-      }
-    }
-  }
-  
-  formData.range = value;  
+  formData.range = value;
 };
 
 // Initial calculation
